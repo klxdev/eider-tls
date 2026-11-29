@@ -1,6 +1,6 @@
-# Using eider-tls from eider-http (plan, not implemented)
+# Using eider-tls from eider-http (the plan)
 
-Status: nothing in eider-http uses this package yet. Issue 29 asks for it; it is split off on purpose, because it
+Status: eider-http now depends on this package (`[deps.tls]`; `http.secure` is the only module that imports it), so this page is the plan it was built from and may differ from what shipped. Issue 29 asked for it; it is split off on purpose, because it
 touches the transport of the server, client and websocket code that other work is changing. This is the plan.
 
 ## Shape

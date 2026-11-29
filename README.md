@@ -6,9 +6,9 @@ parsing and validation. The primitives (X25519, P-256, Ed25519, ECDSA, AES-GCM, 
 HKDF) come from eider-lang's `crypto` package over an audited libcrypto (AWS-LC by default); the protocol and
 the parsers, where memory-safety bugs live in other TLS libraries, are Eider (eider-lang issue 29).
 
-Status: version 0.7.0, the first release. It interoperates with OpenSSL 3.5 in both directions (below). It has
-had no outside review or audit, and it is not yet used by eider-http (docs/http-integration.md
-says how it will be). Read "Not done" before relying on it.
+Status: version 0.8.0 (0.7.0 was the first release). It interoperates with OpenSSL 3.5 in both directions (below). It has
+had no outside review or audit. eider-http uses it for TLS through `http.secure` (docs/http-integration.md
+is the plan that preceded that). Read "Not done" before relying on it.
 
 ## Using it
 
