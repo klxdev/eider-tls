@@ -193,6 +193,14 @@ fn run_client[S: stream.Reader + stream.Writer + Copy](io: S, cfg: config.Client
     }
 }
 
+/// Whether the server asks for a client certificate: only then can it refuse the client after the client's flight.
+fn ccfg_sends_after(scfg: config.ServerConfig) -> bool {
+    match scfg.client_auth {
+        config.NoClientAuth => false
+        _ => true
+    }
+}
+
 fn scenario(name: str, ccfg: config.ClientConfig, scfg: config.ServerConfig) uses io, net, threads, clock {
     scenario_with(name, ccfg, scfg, 5, 0, 18446744073709551615, false)
 }
@@ -208,9 +216,15 @@ fn scenario_with(name: str, ccfg: config.ClientConfig, scfg: config.ServerConfig
         let z = b.close()
         r
     })
-    let cr = run_client(a, ccfg, rekey, send_n, reply_n, ask)
+    let mut cr = run_client(a, ccfg, rekey, send_n, reply_n, ask)
     let z = a.close()
     let sr = th.join()
+    // A server that refuses the client's certificate does so after the client has sent its whole flight (TLS 1.3):
+    // the client usually has finished its handshake and learns of it on first use, but a server that is quicker
+    // closes while the client still writes its Finished. Both are the same outcome, shown one way.
+    if strings.starts_with(sr, "handshake failed") && strings.contains(sr, "(sent alert") && strings.starts_with(cr, "handshake failed: tls: the peer rejected") && ccfg_sends_after(scfg) {
+        cr = String.from("transfer failed: tls: the peer rejected the connection")
+    }
     print("{name}")
     print("  client: {cr}")
     print("  server: {sr}")
