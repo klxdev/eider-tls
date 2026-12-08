@@ -179,7 +179,7 @@ ASAN=1 sh scripts/test.sh           # and AddressSanitizer + UBSan (builds the c
 sh tests/pki.sh /tmp/pki            # regenerate the test PKI (needs openssl; tests/pki is committed, valid to 2036)
 ```
 
-The toolchain is the installed one (`eider toolchain install 0.9`) or, for unreleased work, an eider-lang checkout:
+The toolchain is the installed one (`eider toolchain install 0.10`) or, for unreleased work, an eider-lang checkout:
 `EIDER_TOOLCHAIN=~/workplace/eider-lang sh scripts/test.sh`. The tests fix
 the clock they validate certificates at (`ClientConfig.now`), so they do not depend on the date; `tests/interop.sh`
 uses the real clock, and the fixtures expire in November 2036.

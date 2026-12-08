@@ -3,6 +3,10 @@
 eider-tls's versions (semver). Before 1.0 the MAJOR.MINOR is the Eider toolchain's it goes
 with (`eider` in eider.toml), the PATCH its own.
 
+## 0.10.0
+
+For Eider 0.10: the version and the `eider` series move to 0.10 with the toolchain; no source changes.
+
 ## 0.9.0
 
 For Eider 0.9: the version and the `eider` series move to 0.9 with the toolchain; no library changes. `tests/loopback_test.ei` no longer depends on whether a client learns that its certificate was refused while it finishes its handshake or on first use.
