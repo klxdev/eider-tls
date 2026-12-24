@@ -185,3 +185,7 @@ the clock they validate certificates at (`ClientConfig.now`), so they do not dep
 uses the real clock, and the fixtures expire in November 2036.
 
 Used by: nothing yet (eider-http, see docs/http-integration.md).
+
+## Licence
+
+Copyright 2026 klxdev. Licensed under the [Apache License, Version 2.0](LICENSE).
